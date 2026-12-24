@@ -5797,7 +5797,7 @@ let lazerBek=0;const bossVar=()=>$('bossBar').style.display==='block';
 const ulti=()=>{if(!hazir()||dev>0||sarj<100)return;if(!bossVar()){duyur('Ulti sadece boss savaşında!');return}dev=var_('sdev')?40:30;sarj=0;lazerT=lazerBek=0;don=0;yT=0;atilacak=false;korunma=Math.max(korunma,4.5);duyur('FIRTINA DEVİ!');golemAdim();hisirti(1.2,120,.6,'lowpass',2500);nota(60,240,1,'sawtooth',.25);const q=gemi.position;sacil(q.x,q.y+1,q.z,[0xffc83d,0xa050ff,0xffffff],120,7,2,14)};
 btn.onpointerdown=e=>{e.preventDefault();ulti()};
 const mermi=(g,boy,renk,hiz,omur,aci=0)=>{const y=(adalarda?yon+bak:0)+aci,d=V(-Math.sin(y),0,-Math.cos(y)),a=new THREE.Mesh(new THREE.IcosahedronGeometry(boy,1),renk);a.position.copy(gemi.position).addScaledVector(d,1.4);a.position.y+=dev>0?1.4:.8;
-  a.userData={sp:40+sk,boy,ni:window.nk,g,b:dev>0?1.6:.8,del:dev>0,t:0,salvo:++salvo,vx:d.x*hiz,zh:-d.z*hiz,omur};if(adalarda)a.userData.v=d.clone().multiplyScalar(hiz/45);scene.add(a);alevler.push(a);if(!(dev>0))izlenen.add(a)};
+  a.userData={sp:40+sk,boy,ni:window.nk,g,b:dev>0?1.6:.8,del:dev>0,t:0,salvo:++salvo,vx:d.x*hiz,zh:-d.z*hiz,omur};if(adalarda)a.userData.v=d.clone().multiplyScalar(hiz/45);const eg=bossEgim(a.position,d.x,d.z);if(adalarda)a.userData.v.y=eg*hiz/45;else a.userData.ny=eg*Math.hypot(a.userData.vx,a.userData.zh);scene.add(a);alevler.push(a);if(!(dev>0))izlenen.add(a)};
 let vurulan=2,adimYon=0;
 const ara=(a,b,t)=>a+(b-a)*t*t*(3-2*t);
 const poz=(u,i)=>u<.35?ara(i[0],i[1],u/.35):u<.55?ara(i[1],i[2],(u-.35)/.2):ara(i[2],i[0],(u-.55)/.45);
@@ -5811,7 +5811,7 @@ const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[
 const bos={position:{set(){}},rotation:{set(){}},scale:{set(){},setScalar(){}},userData:{}};
 const yer=(t,a,b)=>{if(sk>0)return 0;const u=kis((t-a)/(b-a),0,1);return (1-u)*(1-u)*(1-u)};
 // s=[dev,dönüşüm sn,atış,yumruk,adım,hareket,lazer]; g yerel parçayı hayaletteki karşılığına çevirir
-const sapPozla=(s,g)=>{const [devde,t,at,yu,ad,hz,lz,yh=0,kp=-1,kx=0,kz=0,in_=0]=s,donuyor=t>=0,s_=hz?Math.sin(ad):0,c_=hz?Math.cos(ad):0;
+const sapPozla=(s,g)=>{const [devde,t,at,yu,ad,hz,lz,yh=0,kp=-1,kx=0,kz=0,in_=0,le=0]=s,donuyor=t>=0,s_=hz?Math.sin(ad):0,c_=hz?Math.cos(ad):0;
   const a=g(A),d=g(D);a.visible=donuyor?t<1.5:!devde;d.visible=donuyor?t>=1.4:!!devde;
   // genç
   const yuk=donuyor?kis((t-.8)/.7,0,1):0;a.position.y=.07+yuk*yuk*1.6;a.rotation.y=donuyor?yuk*yuk*(sk>0?[3,0,1,28,9][sk-1]:12):at>-.6?-.1:0;a.scale.setScalar(1.15*(1-yuk*yuk*.9));
@@ -5866,7 +5866,7 @@ const sapPozla=(s,g)=>{const [devde,t,at,yu,ad,hz,lz,yh=0,kp=-1,kx=0,kz=0,in_=0]
    if(!(yu>0))dKol.forEach((k,i)=>{const y=i?1:-1;g(k).rotation.set(-.5*yk+kz*kc*.8+.3*cok,0,y*(.14+.45*yk+.3*kc)-kx*kc*.3);g(dirsek[i]).rotation.x=.35+.6*Math.max(yk,kc)})}
   alevR.forEach((a_,i)=>{const q=g(a_),yanik=serbest&&(kc>0||yk>0);q.visible=yanik;
    if(yanik){q.rotation.set(kc?kz*1.2:0,0,kc?-kx*1.2:0);q.scale.set(1,(kc?1.9:1.1)+Math.sin(performance.now()/28+i*2)*.25,1)}});
-  g(isin).visible=!!lz;
+  g(isin).visible=!!lz;g(isin).rotation.set(le,0,0);
   if(g===bosG&&devde&&hz&&!vr&&!donuyor){const yn=Math.sign(s_);if(yn&&yn!==adimYon){adimYon=yn;golemAdim()}}};
 const bosG=x=>x;
 const donEfekt=(q,o,t)=>{if(sk>0)return ozelDon(q,o,t);const gec=a=>o<a&&t>=a;
@@ -5885,6 +5885,8 @@ const eA=atesEt;atesEt=function(){if(!window.sap)return eA();if(!hazir()||don>=0
 addEventListener('keydown',e=>{if(!window.sap)return;if(e.code==='KeyG'||e.code==='KeyR'){e.stopImmediatePropagation();if(e.code==='KeyG'&&!e.repeat)yumruk()}if(e.code==='KeyU')ulti()},true);
 const gB=document.querySelector('.yuk[data-k=KeyG]'),rB=document.querySelector('.yuk[data-k=KeyR]'),eskiG=gB.onpointerdown;gB.onpointerdown=e=>{if(!window.sap)return eskiG(e);e.preventDefault();yumruk()};
 let adm=0,ox=0,oz=0,ates=0;
+const bossEgim=(q,dx,dz)=>{const b=bossBilgi();if(!b)return 0;const n=ozel&&!golem?vurusNoktalari():[b.nokta()];let en=.85,t=0;
+  for(const h of n){if(!h)continue;const x=h[0]-q.x,z=h[2]-q.z,m=Math.hypot(x,z)||1,c=(x*dx+z*dz)/(m*(Math.hypot(dx,dz)||1));if(c>en){en=c;t=(h[1]-q.y)/m}}return t};
 let kT=0,kX=0,kZ=0,taban=null,oncekiH=0,inis=0;const KS=.45;
 const devMi=()=>window.sap&&dev>0&&don<0;
 const kacinBitir=()=>{kT=0;if(taban!==null){gemi.position.z=taban;taban=null}};
@@ -5936,7 +5938,8 @@ const eE=efektler;efektler=function(dt){eE(dt);const s=window.sap&&oyun&&!olu;bt
   if(atilacak&&.45-atis>=.18){atilacak=false;const dt_=window.sapT>0,guc=(dt_?3.6:1.8)*(var_('sagir')?1.4:1),u3=uclu>0||(var_('scift')&&++say%4===0);for(const k of u3?[-.16,0,.16]:[0]){mermi(guc,dt_?.38:.17,dt_?desen:tasM,95,0,k);if(sk>0)susle(dt_?.38:.17)}if(sk>0){cal(1);}nota(180,620,.09,'triangle',.18);hisirti(.1,1800,.15,'bandpass',500)}
   if(don>=0){don+=dt;korunma=Math.max(korunma,1);if(don>=3.8||sinema)don=-1}
   if(dev>0&&don<0)kacinGuncelle(dt);else oncekiH=inis=0;
-  window.sapD=[dev>0?1:0,don,atis,yT,adm,hiz&&!(window.nisH>0)?1:0,dev>0&&lazerT>0?1:0,+(window.nisH||0).toFixed(2),kT>0?+(1-kT/KS).toFixed(2):-1,+kX.toFixed(2),+kZ.toFixed(2),+inis.toFixed(2)];
+  window.sapD=[dev>0?1:0,don,atis,yT,adm,hiz&&!(window.nisH>0)?1:0,dev>0&&lazerT>0?1:0,+(window.nisH||0).toFixed(2),kT>0?+(1-kT/KS).toFixed(2):-1,+kX.toFixed(2),+kZ.toFixed(2),+inis.toFixed(2),0];
+  if(dev>0&&lazerT>0){const a=adalarda?yon+bak:0,o={x:q.x,y:q.y+6.5,z:q.z};window.sapD[12]=+Math.atan(bossEgim(o,-Math.sin(a),-Math.cos(a))*.86).toFixed(3)}
   if(dev>0)$('kacB').textContent=kacisBekle>0?'Kaçın '+Math.ceil(kacisBekle):'Kaçın';sapPozla(window.sapD,bosG);donEfekt(q,sonDon,don);sonDon=don;
   perde.style.display=don>=0?'block':'none';perde.textContent=don>3?'\n\n\nFIRTINA DEVİ':'';perde.style.whiteSpace='pre';
   isin.visible=dev>0&&lazerT>0;agiz.scale.y=isin.visible?1.5:.7;
