@@ -3955,7 +3955,8 @@ function arkKur(o){
   a.forEach((p,i)=>{
     if(p.material&&!Array.isArray(p.material)){if(!kopya.has(p.material))kopya.set(p.material,p.material.clone());b[i].material=kopya.get(p.material)}
     if(p===balon)b[i].visible=false;
-    if(p===pervane||kanatlar.includes(p)||p.userData.dk)o.es.push([p,b[i]]);
+    if(p===pervane)b[i].userData.prv=1;const dn=donen.indexOf(p);if(dn>=0)b[i].userData.dn=dn%2?3:-3;
+    if(p===pervane||donen.includes(p)||kanatlar.includes(p)||p.userData.dk)o.es.push([p,b[i]]);
   });
   o.okP=d.okc?okCift(gemi,hayalet):null;dmz=eskiD;okc=eskiO;okNo=eskiK;rbt=eskiR;window.rkos=eskiRK;window.nis=eskiN;window.nk=eskiNK;window.sap=eskiS;giy(...eski);gemi.visible=gor;hayalet.visible=false;scene.add(hayalet);
 }
@@ -4303,7 +4304,7 @@ const ust=eks(0,.02,0,bel);
 el(Sil(.25,.2,.46),yesilK,0,.24,0,ust).scale.z=.72;el(Sil(.2,.28,.2),yesilA,0,-.04,0,ust).scale.z=.75;
 el(Sil(.215,.215,.08),deriK,0,.05,0,ust).scale.z=.78;el(new THREE.BoxGeometry(.1,.09,.04),metal,0,.05,-.17,ust);
 for(const s of[-1,1]){el(new THREE.BoxGeometry(.055,.55,.03),deri_,0,.27,-.18,ust).rotation.z=s*.6;el(Kur(.13),deri_,s*.27,.43,0,ust).scale.set(1,.65,1);el(Kur(.035),metal,s*.31,.47,-.09,ust)}
-const bas=eks(0,.66,0,ust);
+const bas=eks(0,.66,0,ust);bas.userData.idle=1;
 el(Kur(.19),ten,0,0,0,bas);el(new THREE.SphereGeometry(.235,20,14,0,6.29,0,1.9),yesilA,0,.035,.035,bas).rotation.x=.55;
 el(new THREE.ConeGeometry(.13,.34,10),yesilA,0,.1,.26,bas).rotation.x=2.1;
 el(Kur(.12),sac,0,.11,-.1,bas).scale.set(1.3,.45,.8);
@@ -4326,6 +4327,7 @@ kumas(.27,.36,.74,-.37,yesilA);kumas(.362,.368,.04,-.72,metal);
 el(new THREE.TorusGeometry(.255,.032,8,28),yesilA,0,0,0,pa).rotation.x=1.5708;pa.children[pa.children.length-1].scale.y=.78;
 for(const x of[-.19,.19])el(Kur(.045),metal,x,0,-.14,pa)}
 // sadak
+kol.forEach(({o,d},i)=>{o.userData.ok=i+1;d.userData.okd=i+1});
 const sadak=grp(.3,-.02,.02,ust);sadak.rotation.set(.55,0,-.3);sadak.scale.setScalar(.85);el(Sil(.095,.07,.52),deri_,0,0,0,sadak);for(const y of[-.2,.23])el(Sil(.102,.102,.05),metal,0,y,0,sadak);
 for(const [x,z]of[[-.04,0],[.03,.03],[.02,-.04]]){el(Sil(.012,.012,.3),deriK,x,.36,z,sadak);el(new THREE.ConeGeometry(.045,.13,4),tuy,x,.48,z,sadak).rotation.x=Math.PI}
 // yay (sol elde)
@@ -5207,6 +5209,7 @@ const kilicYap=()=>{kt_(.14,.62,.14,kirmizi,0,.55,0,kilic);kt_(.3,.14,.18,kirmiz
   kt_(.34,2.5,.07,celik,0,-1.12,0,kilic);kt_(.05,2.5,.09,parlak(0xff6fae),.18,-1.12,0,kilic);parca(new THREE.ConeGeometry(.2,.5,4),celik,0,-2.6,0,kilic).rotation.x=Math.PI};
 kilicYap();
 const SIRT=()=>{kilic.position.set(0,.6,.52);kilic.rotation.set(0,0,-.72)};SIRT();
+G_.userData.rbG=1;kilic.userData.rbK=1;kol[1].o.userData.rbKol=1;kol[1].d.userData.rbDirsek=1;
 // mermiler
 const lazerG=new THREE.BoxGeometry(.15,.15,1.6),lazerM=parlak(0xff5fb8);
 const kesG=new THREE.TorusGeometry(1,.1,6,28,2.3).rotateZ((Math.PI-2.3)/2).rotateX(1.5708).scale(1.3,1,1),kesM=parlak(0xff9ad0,.85);
@@ -5466,13 +5469,13 @@ const bacak=[-1,1].map(x=>{const b=gr(x*.15,.18,0);uz([0,0,0],[0,-.32,0],.13,gov
 {const g=parca(new THREE.LatheGeometry([[0,.1],[.19,.13],[.21,.24],[.18,.36],[.22,.5],[.28,.63],[.27,.72],[.17,.8],[0,.83]].map(([x,y])=>new THREE.Vector2(x,y)),28),govdeM,0,0,0,B);g.scale.z=.82}
 sil_(.1,.18,tenM,0,.87,0);sil_(.15,.09,kolM,0,.83,0);
 sil_(.262,.08,botM,0,.26,0);kut(.1,.08,.04,metal,0,.26,-.26);for(const x of[-.2,.2]){kut(.11,.12,.08,kolM,x,.22,-.2);kut(.05,.5,.02,botM,x*.7,.53,-.245).rotation.z=x}
-const kafa=gr(0,1.04,0);top_(.212,kolM,0,0,0,kafa).scale.set(.95,1.06,1);
+const kafa=gr(0,1.04,0);kafa.userData.idle=1;top_(.212,kolM,0,0,0,kafa).scale.set(.95,1.06,1);
 parca(new THREE.SphereGeometry(.216,28,8,3.7,2.02,1.27,.42),tenM,0,0,0,kafa).scale.set(.95,1.06,1);
 for(const x of[-.07,.07]){kut(.056,.026,.02,parlak(0xffffff),x,.02,-.212,kafa);top_(.012,botM,x,.02,-.224,kafa);kut(.095,.022,.03,botM,x,.062,-.212,kafa).rotation.z=x*2.6}
 const kol=[[-1,[-.28,.44,-.4],[.05,.53,-.74]],[1,[.37,.42,-.14],[.13,.48,-.34]]].map(([x,dir,el])=>{const g=gr(x*.3,.68,0),r=q=>[q[0]-x*.3,q[1]-.68,q[2]];
   top_(.135,kolM,0,0,0,g);uz([0,0,0],r(dir),.095,govdeM,g);uz(r(dir),r(el),.078,kolM,g);top_(.085,botM,...r(el),g);return g});
 // tüfek
-const T=gr(.1,.56,-.45);kut(.11,.14,.62,metal,0,0,0,T);kut(.09,.2,.3,botM,0,-.05,.42,T);kut(.1,.08,.2,vurgu,0,.04,.44,T);kut(.07,.2,.09,botM,0,-.14,.18,T).rotation.x=-.3;
+const T=gr(.1,.56,-.45);T.userData.tufek=1;kut(.11,.14,.62,metal,0,0,0,T);kut(.09,.2,.3,botM,0,-.05,.42,T);kut(.1,.08,.2,vurgu,0,.04,.44,T);kut(.07,.2,.09,botM,0,-.14,.18,T).rotation.x=-.3;
 const boru=(r,h,m,y,z)=>sil_(r,h,m,0,y,z,T).rotation.x=Math.PI/2;boru(.028,.85,metal,.02,-.72);boru(.045,.36,botM,.02,-.47);boru(.05,.18,metal,.02,-1.22);boru(.062,.4,metal,.16,-.05);boru(.08,.07,botM,.16,-.27);boru(.075,.07,botM,.16,.16);
 for(const z of[-.15,.07])kut(.04,.08,.05,metal,0,.09,z,T);top_(.05,parlak(0x6fe8ff),0,.16,-.31,T);for(const x of[-1,1])uz([0,-.02,-.66],[x*.13,-.24,-.72],.016,metal,T);
 const sarjor=kut(.07,.22,.13,vurgu,0,-.16,-.05,T);sarjor.userData.dk=1;
@@ -5711,7 +5714,7 @@ parca(new THREE.LatheGeometry([[0,.1],[.2,.13],[.22,.24],[.19,.36],[.23,.5],[.3,
 for(const z of[-1,1]){for(const x of[-1,1]){kare(.11,x*.09,.64,z*.225,A);kare(.06,x*.16,.52,z*.18,A,tul2);kare(.055,x*.08,.4,z*.165,A)}kare(.07,0,.52,z*.19,A)}
 sil(.22,.22,.06,tul2,0,.27,0,A,24).scale.z=.85;kare(.085,0,.27,-.19,A);
 sil(.085,.1,.12,ten,0,.87,0,A);sil(.13,.16,.08,tul2,0,.83,0,A);
-const bas=G(A,0,1.04,0);top(.2,ten,0,0,0,bas,.95,1.04,.95);
+const bas=G(A,0,1.04,0);bas.userData.idle=1;top(.2,ten,0,0,0,bas,.95,1.04,.95);
 parca(new THREE.SphereGeometry(.214,24,14,0,6.3,0,1.35),sacM,0,.015,.015,bas).rotation.x=.3;top(.19,sacM,0,-.01,.05,bas,1.05,1,.9);
 // geriye taranmış dalgalı saç
 for(let i=0;i<7;i++){const x=(i-3)*.052,h=.27-Math.abs(i-2.5)*.032,o=sil(0,.052,h,i===4?desen:sacM,x,.215,-.07+Math.abs(i-3)*.015,bas,7);o.rotation.set(.55,0,-x*1.6-.22)}
@@ -5720,6 +5723,7 @@ for(const s of[-1,1]){top(.034,ak,s*.07,0,-.176,bas,1,1.15,.55);top(.019,iris,s*
 top(.022,ten,0,-.045,-.19,bas);kut(.055,.012,.012,deri,0,-.098,-.172,bas);
 const dirs=[],kollar=[-1,1].map(s=>{const k=G(A,s*.34,.68,0);top(.14,tul2,-s*.02,0,0,k);sil(.105,.085,.24,tul,0,-.12,0,k);kare(.075,s*.105,-.08,0,k).rotation.y=1.57;
  const e=G(k,0,-.24,0);dirs.push(e);top(.085,tul,0,0,0,e);sil(.085,.07,.17,tul,0,-.08,0,e);kare(.055,0,-.08,-.082,e);sil(.078,.078,.05,desen,0,-.17,0,e);sil(.05,.045,.07,ten,0,-.21,0,e);yum(.11,.11,.1,tul2,0,-.27,0,e);return k});
+kollar.forEach((k,i)=>k.userData.sk=i+1);dirs.forEach((e,i)=>e.userData.se=i+1);
 const sapan=G(dirs[1],0,-.26,0);sil(.028,.033,.16,deri,0,-.04,0,sapan);for(const s of[-1,1]){const o=sil(.02,.026,.18,deri,s*.06,-.18,0,sapan);o.rotation.z=s*.75;top(.026,atki,s*.12,-.245,0,sapan)}
 const bant=[-1,1].map(s=>{const o=kut(1,.016,.016,atki,0,-.245,0,sapan);o.userData.dk=1;o.userData.s=s;const x=s*.12;o.position.set(x/2,-.245,-.01);o.scale.x=Math.hypot(x,.02);o.rotation.y=Math.atan2(.02,-x);return o});
 const tasi=top(.045,tas,0,-.245,0,sapan);tasi.userData.dk=1;tasi.position.z=-.02;
@@ -6755,6 +6759,72 @@ function kurModel(y,d){
   const o={d,es:[],mermi:[]};arkKur(o);const h=o.h;scene.remove(h);
   h.position.set(0,0,0);h.rotation.set(0,0,0);h.visible=true;sahne_.add(h);
   const b=olc(h);o.orta=b.getCenter(new THREE.Vector3());o.boy=b.getSize(new THREE.Vector3());y.o=o}
+// ---- bekleme animasyonları (yalnız lobi ve Karakterler ekranı) ----
+// poz sadece çizim anında uygulanır, sonra geri alınır; oyun içi hareketler etkilenmez
+const yum=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+const anahtar=(z,k)=>{if(z<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(z<k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*yum((z-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const ates=new THREE.Group(),atesler=Array.from({length:36},(_,i)=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),
+  new THREE.MeshBasicMaterial({color:[0xfff1a0,0xffa020,0xff4a10][i%3],transparent:true,depthWrite:false}));ates.add(m);return m});
+function idle(kok,tip,t,kanat){
+  const eski=[],sakla=p=>eski.push([p,p.position.clone(),p.rotation.clone(),p.scale.clone()]);
+  // sola bak, sağa bak, öne dön
+  const bak=hiz=>{const z=t%7,g=a=>yum((z-a)*hiz);return g(.6)-2*g(1.8)+g(3)};
+  const nefes=Math.sin(t*2.2),parcalar={};
+  sakla(kok);
+  kok.traverse(p=>{const u=p.userData;for(const k of['idle','tufek','rbG','rbK','rbKol','rbDirsek','ok','okd','sk','se'])if(u[k]){
+    (parcalar[k]||(parcalar[k]=[])).push(p);sakla(p)}});
+  const her=(k,f)=>(parcalar[k]||[]).forEach(p=>f(p,p.userData[k]));
+  const sis=(y,xz)=>{kok.scale.y*=1+nefes*y;kok.scale.x*=1-nefes*xz;kok.scale.z*=1-nefes*xz};
+  const kafa=(a,hiz=1.4)=>her('idle',p=>p.rotation.y+=bak(hiz)*a);
+  if(tip==='robot'){ // nefes yok: kafa çevirir, arada sırttaki kılıcı çekip savurur
+    const z=t%9,tutus=yum((z-3.7)/.4)*(1-yum((z-5.9)/.4));
+    const th=z<3.7?anahtar(z,[[3,0],[3.7,-2.7]]):z<6.3?anahtar(z,[[3.7,3.58],[4.4,2.7],[4.75,.7],[5.4,.7],[6.3,3.58]]):anahtar(z,[[6.3,-2.7],[7,0]]);
+    const don=z>3&&z<7?0:bak(5)*.8;
+    her('rbG',g=>{const e=new THREE.Vector3(0,1,0),q=new THREE.Quaternion().setFromAxisAngle(e,don);
+      for(const c of g.children)if(c.position.y>1.5){sakla(c);c.position.applyAxisAngle(e,don);c.quaternion.premultiply(q)}});
+    if(z>3&&z<7){her('rbKol',o=>o.rotation.set(th,0,0));her('rbDirsek',d=>d.rotation.x=0)}
+    if(tutus>0)her('rbK',k=>{const f=th+.9,el=new THREE.Vector3(1.1,.98-1.62*Math.cos(th),-1.62*Math.sin(th));
+      el.y-=.55*Math.cos(f);el.z-=.55*Math.sin(f);k.position.lerp(el,tutus);
+      k.quaternion.slerp(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),f),tutus)});
+  }else if(tip==='ejder'){
+    sis(.02,.008);kok.position.y+=Math.sin(t*1.6)*.12;
+    const z=t%6,puf=z>3.4&&z<5;
+    kok.rotation.y+=yum((z-2.8)/.5)*(1-yum((z-5)/.5))*.8;
+    if(puf){kok.add(ates);atesler.forEach((m,i)=>{const k=(t*1.8+i/36)%1,a=i*2.4;
+      m.position.set(Math.sin(a)*k*.45,.3+Math.cos(a)*k*.35-k*.25,-1.4-k*2.2);m.scale.setScalar(.06+k*.28);
+      m.material.opacity=(1-k)*Math.min(1,(z-3.4)*5,(5-z)*4)})}
+  }else if(tip==='ucak'){ // sallanır, arada takla atar
+    kok.position.y+=Math.sin(t*1.8)*.1;kok.rotation.z+=Math.sin(t*1.3)*.07+yum((t%8-5)/1.2)*Math.PI*2;
+  }else if(tip==='domuz'){ // koklar, sonra iki kez zıplar
+    const z=t%7;sis(.03,.01);
+    if(z>1&&z<2.6)kok.rotation.x+=Math.abs(Math.sin((z-1)*9))*.12;
+    if(z>4&&z<5){const h=Math.abs(Math.sin((z-4)*Math.PI*2));kok.position.y+=h*.45;kok.scale.y*=.9+h*.18}
+  }else if(tip==='okcu'){ // nefes, etrafa bakış, arada yay gerer
+    sis(.015,.005);kafa(.6);
+    const z=t%8,w=yum((z-4)/.6)*(1-yum((z-6.4)/.5)),cek=yum((z-4.7)/.8)*(1-yum((z-6)/.1));
+    her('ok',(o,i)=>{o.rotation.x+=(1.5-o.rotation.x)*w;if(i===2)o.rotation.y+=cek*.5*w});
+    her('okd',(d,i)=>{if(i===2)d.rotation.x+=cek*1.9*w;else d.rotation.x*=1-w});
+  }else if(tip==='nisanci'){ // tüfeği kaldırıp etrafı tarar
+    sis(.015,.005);
+    const z=t%8,w=yum((z-3)/.6)*(1-yum((z-6.5)/.6)),tara=Math.sin((z-3)*1.8)*.5*w;
+    her('tufek',p=>{p.position.y+=.22*w;p.rotation.y+=tara});
+    her('idle',p=>{p.rotation.y+=tara;p.rotation.x-=.08*w});
+  }else{ // sapancı: sapanı kaldırır, lastiği gerip bırakır
+    sis(.018,.006);kafa(.5);
+    const z=t%6,w=yum((z-2.5)/.6)*(1-yum((z-4.8)/.5)),cek=yum((z-3.2)/.8)*(1-yum((z-4.4)/.08));
+    her('sk',(k,i)=>{k.rotation.x+=(1.45-k.rotation.x)*w;if(i===1)k.rotation.y-=cek*.4*w});
+    her('se',(e,i)=>{if(i===1)e.rotation.x+=cek*1.8*w});
+  }
+  for(const k of kanat){sakla(k);k.rotation.z+=Math.sin(t*3.2)*.16*(Math.sign(k.position.x)||1)}
+  return()=>{kok.remove(ates);for(let i=eski.length-1;i>=0;i--){const [p,a,b,c]=eski[i];p.position.copy(a);p.rotation.copy(b);p.scale.copy(c)}};
+}
+const idleTip=d=>d.rbt?'robot':d.dmz?'domuz':d.okc?'okcu':d.sap?'sapanci':d.nis?'nisanci':d.kar?'ucak':'ejder';
+const cizAsil=ren.render.bind(ren);
+ren.render=(sh,km)=>{
+  if(sh!==scene||$('dolap').style.display!=='flex')return cizAsil(sh,km);
+  const d={kar:kar_,dmz,okc,rbt,nis:window.nis,sap:window.sap},tip=idleTip(d);
+  const geri=idle(gemi,tip,performance.now()/1000,tip==='ejder'?kanatlar:[]);
+  cizAsil(sh,km);geri()};
 function ciz_(t){
   if(kutu.style.display==='none'){cizen=null;return}
   cizen=requestAnimationFrame(ciz_);
@@ -6786,7 +6856,11 @@ function ciz_(t){
     kam.aspect=w/h;const uz=Math.max(o.boy.y/2/tan,gen/2/tan/(kam.aspect*1.45/2))*.98+Math.min(gen,o.boy.z)*.4;
     const kay=Math.max(0,tan*uz*.85-o.boy.y/2);kam.position.set(0,kay+uz*.12,uz);kam.lookAt(0,kay,0);kam.updateProjectionMatrix();
     yerler.forEach(z=>z.o&&(z.o.h.visible=z===y));
-    r.setSize(w,h,false);r.render(sahne_,kam);
+    r.setSize(w,h,false);
+    const tip=idleTip(d),geri=idle(o.h,tip,simdi/1000+i*2.3,tip==='ejder'?o.es.filter(e=>kanatlar.includes(e[0])).map(e=>e[1]):[]);
+    // lobide pervane ve dönen parçalar (oyundaki hızlarında)
+    o.h.traverse(p=>{if(p.userData.prv)p.rotation.z=simdi*.03;else if(p.userData.dn)p.rotation.z=simdi*.001*p.userData.dn});
+    r.render(sahne_,kam);geri();
     const x=y.c.getContext('2d');x.clearRect(0,0,w,h);x.drawImage(r.domElement,0,0,w,h)})}
 new MutationObserver(()=>{if(kutu.style.display!=='none'&&!cizen)cizen=requestAnimationFrame(ciz_)}).observe(kutu,{attributes:true,attributeFilter:['style']});
 // ---- lobiden karakter değiştirme (odadan çıkmadan) ----
