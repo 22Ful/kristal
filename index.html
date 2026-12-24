@@ -3503,6 +3503,8 @@ skinNo=sahip.has(secili)?secili:0;karYaz();dolapYenile();
   for(const a of alevler)if(!a.userData.gulle&&!a.userData.ok&&a.userData.ni===undefined)a.scale.setScalar((1+Math.random()*.5)*(a.userData.b||1));
   if(!sinema&&!olu)gucGuncelle(dt);kostumEfekt(dt);if(oyun&&!sinema){ekSaldiri(dt);uyariGuncelle(dt)}
   bossEsitle(dt);efektler(dt);portalGuncelle(dt);if(oyun)puanSay();hudGuncelle();
+  {const z=vitrin&&(rbt||okc||window.nis)?(parseFloat(document.body.style.width)>=parseFloat(document.body.style.height)?1.8:1.4):1; // secim ekraninda buyut
+  if(cam.zoom!==z){cam.zoom=z;cam.updateProjectionMatrix()}}
   ren.render(scene,cam);
 })();
 yazSkor();
