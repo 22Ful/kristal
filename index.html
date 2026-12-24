@@ -5595,6 +5595,7 @@ const eE=efektler;efektler=function(dt){
   const z0=!adalarda?0:(sehirde||ozel)?-.4:-2.4,yukari=aktif&&(tuslar.has('KeyE')||!adalarda&&(tuslar.has('KeyW')||tuslar.has('ArrowUp')));
   if(yukari&&!once&&h<=0){v=11;nota(220,520,.15,'square',.1)}once=yukari;v-=25*dt;h=kis(h+v*dt,0,4);if(!h&&v<0)v=0;
   const gez=p.x-ox;if(Math.abs(gez)>.02)yan=Math.sign(gez);ox=p.x;
+  if(portal.visible)portal.position.y=z0+1.5; // portal yerde dursun
   if(aktif){p.y=hy=z0+h;if(takla>0){takla-=dt;if(adalarda){p.x-=Math.sin(yon)*14*dt;p.z-=Math.cos(yon)*14*dt;sinirla(p)}else hx=kis(hx+yan*9*dt,-4.5,4.5);if(Math.random()<.5)puskur(p.x,z0-.4,p.z,0xd8c8a8,.4,.3)}}
   window.nisD=[aktif&&!h&&(!adalarda||Math.abs(p.x-px)+Math.abs(p.z-pz)>.01)?1:0,h>0?1:0,takla>0?+(1-takla/.55).toFixed(2):0,+bekle.toFixed(2),dur?1:0,say,...son,adalarda?0:1];px=p.x;pz=p.z;poz(window.nisD,x=>x);
   if(aktif&&window.nk===3&&Math.random()<.15)puskur(p.x+rast(-.3,.3),p.y+rast(0,1),p.z,0xff3020,.25,.08,0,1,0);
